@@ -1,4 +1,5 @@
 export { default as Binder } from './Binder.svelte';
+export { default as Browser } from './Browser.svelte';
 export { default as Button } from './Button.svelte';
 export { default as BWList } from './BWList.svelte';
 export { default as CodeMirror } from './CodeMirror.svelte';

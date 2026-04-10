@@ -1,0 +1,25 @@
+<script lang="ts">
+  import type { IconComponentProps } from 'phosphor-svelte';
+  let props: IconComponentProps = $props();
+</script>
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="h-5 w-5"
+  {...props}
+>
+  <!-- 智谱清言图标简化版 -->
+  <circle cx="12" cy="12" r="10" />
+  <path d="M8 12h8" />
+  <path d="M12 8v8" />
+  <path d="M8.5 8.5l7 7" />
+  <path d="M15.5 8.5l-7 7" />
+</svg>

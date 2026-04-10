@@ -19,3 +19,5 @@ export { default as Shell } from './Shell.svelte';
 export { default as Sun } from './Sun.svelte';
 export { default as Tensorflow } from './Tensorflow.svelte';
 export { default as XAI } from './XAI.svelte';
+export { default as Xunfei } from './Xunfei.svelte';
+export { default as Zhipu } from './Zhipu.svelte';

@@ -5,7 +5,7 @@
   import { LLM_PROVIDERS } from '$lib/constants';
   import { buildFormSchema } from '$lib/constraint';
   import { dumpExtension } from '$lib/helpers';
-  import { Anthropic, Gemini, LMStudio, Ollama, OpenAI, OpenRouter, XAI } from '$lib/icons';
+  import { Anthropic, Gemini, LMStudio, Ollama, OpenAI, OpenRouter, XAI, Xunfei, Zhipu } from '$lib/icons';
   import { m } from '$lib/paraglide/messages';
   import { Loading } from '$lib/states.svelte';
   import {
@@ -17,7 +17,9 @@
     openrouterApiKey,
     prompts,
     providers,
-    xaiApiKey
+    xaiApiKey,
+    xunfeiApiKey,
+    zhipuApiKey
   } from '$lib/stores.svelte';
   import type { CustomLLMProvider, LLMProvider } from '$lib/types';
   import { invoke } from '@tauri-apps/api/core';
@@ -45,7 +47,9 @@
     openai: OpenAI,
     anthropic: Anthropic,
     google: Gemini,
-    xai: XAI
+    xai: XAI,
+    xunfei: Xunfei,
+    zhipu: Zhipu
   };
 
   // loading state
@@ -60,6 +64,8 @@
     anthropicApiKey: password().maxlength(256),
     geminiApiKey: password().maxlength(256),
     xaiApiKey: password().maxlength(256),
+    xunfeiApiKey: password().maxlength(256),
+    zhipuApiKey: password().maxlength(256),
     // custom provider fields
     name: text().maxlength(64),
     baseUrl: text().maxlength(256),
@@ -273,6 +279,20 @@
         placeholder={m.api_key({ provider: 'xAI' })}
         {...schema.xaiApiKey}
         bind:value={xaiApiKey.current}
+      />
+      <Label icon={Zhipu}>智谱清言</Label>
+      <input
+        class="input w-full"
+        placeholder={m.api_key({ provider: '智谱清言' })}
+        {...schema.zhipuApiKey}
+        bind:value={zhipuApiKey.current}
+      />
+      <Label icon={Xunfei}>讯飞</Label>
+      <input
+        class="input w-full"
+        placeholder={m.api_key({ provider: '讯飞' })}
+        {...schema.xunfeiApiKey}
+        bind:value={xunfeiApiKey.current}
       />
       <!-- Custom LLM Providers -->
       <div class="divider mb-0 opacity-50">{m.custom_providers()}</div>

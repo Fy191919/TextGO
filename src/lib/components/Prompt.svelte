@@ -41,7 +41,9 @@ ${m.prompt_variables_tip()}
     openaiApiKey,
     openrouterApiKey,
     providers,
-    xaiApiKey
+    xaiApiKey,
+    xunfeiApiKey,
+    zhipuApiKey
   } from '$lib/stores.svelte';
   import { markdown } from '@codemirror/lang-markdown';
   import { CubeIcon, SlidersHorizontalIcon } from 'phosphor-svelte';
@@ -191,6 +193,8 @@ ${m.prompt_variables_tip()}
               { value: 'anthropic', label: 'Anthropic', disabled: !anthropicApiKey.current },
               { value: 'google', label: 'Google', disabled: !geminiApiKey.current },
               { value: 'xai', label: 'xAI', disabled: !xaiApiKey.current },
+              { value: 'zhipu', label: '智谱清言', disabled: !zhipuApiKey.current },
+              { value: 'xunfei', label: '讯飞', disabled: !xunfeiApiKey.current },
               ...providers.current.map((p) => ({ value: p.name, label: p.name }))
             ]}
             onchange={(event) => {

@@ -1,5 +1,5 @@
 import { manager } from '$lib/shortcut';
-import type { CustomLLMProvider, Entry, Model, Prompt, Regexp, Script, Searcher, Shortcut } from '$lib/types';
+import type { CustomBrowser, CustomLLMProvider, Entry, Model, Prompt, Regexp, Script, Searcher, Shortcut } from '$lib/types';
 import { decrypt, encrypt } from '$lib/utils';
 import { invoke } from '@tauri-apps/api/core';
 import { getCurrentWindow, type Theme } from '@tauri-apps/api/window';
@@ -203,6 +203,9 @@ export const prompts = persisted<Prompt[]>('prompts', []);
 // searchers
 export const searchers = persisted<Searcher[]>('searchers', []);
 
+// custom browsers
+export const customBrowsers = persisted<CustomBrowser[]>('customBrowsers', []);
+
 // Node.js path
 export const nodePath = persisted<string>('nodePath', '');
 
@@ -224,6 +227,8 @@ export const openaiApiKey = persisted<string>('openaiApiKey', '', { encrypt, dec
 export const anthropicApiKey = persisted<string>('anthropicApiKey', '', { encrypt, decrypt });
 export const geminiApiKey = persisted<string>('geminiApiKey', '', { encrypt, decrypt });
 export const xaiApiKey = persisted<string>('xaiApiKey', '', { encrypt, decrypt });
+export const zhipuApiKey = persisted<string>('zhipuApiKey', '', { encrypt, decrypt });
+export const xunfeiApiKey = persisted<string>('xunfeiApiKey', '', { encrypt, decrypt });
 
 // Custom LLM providers
 export const providers = persisted<CustomLLMProvider[]>('providers', [], {

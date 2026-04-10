@@ -1,14 +1,14 @@
 <script lang="ts" module>
   import { buildFormSchema } from '$lib/constraint';
   import { m } from '$lib/paraglide/messages';
-  import type { Searcher } from '$lib/types';
+  import type { CustomBrowser, Searcher } from '$lib/types';
   import { type } from '@tauri-apps/plugin-os';
 
   // operating system type
   const osType = type();
 
-  // browser options based on OS
-  const browserOptions =
+  // default browser options based on OS
+  const defaultBrowserOptions =
     osType === 'macos'
       ? [
           { name: 'Chrome', value: 'Google Chrome' },
@@ -23,6 +23,15 @@
           { name: 'Firefox', value: 'firefox' },
           { name: 'Opera', value: 'opera' }
         ];
+
+  // get all browser options including custom browsers
+  export function getBrowserOptions(customBrowsers: CustomBrowser[]) {
+    const customOptions = customBrowsers.map((b) => ({
+      name: b.name,
+      value: b.path
+    }));
+    return [...defaultBrowserOptions, ...customOptions];
+  }
 
   // url placeholder
   const URL_PLACEHOLDER = `https://www.google.com/search?q={{selection}}`;
@@ -44,7 +53,9 @@
   import { SEARCHER_MARK } from '$lib/constants';
   import { updateActionId } from '$lib/shortcut';
   import { Loading } from '$lib/states.svelte';
+  import { customBrowsers } from '$lib/stores.svelte';
   import { GlobeIcon } from 'phosphor-svelte';
+  import type { CustomBrowser, Searcher } from '$lib/types';
 
   const { searchers }: { searchers: Searcher[] } = $props();
   const loading = new Loading();
@@ -88,6 +99,9 @@
 
   // whether to show browser dropdown
   let showBrowsers: boolean = $state(false);
+
+  // get all browser options
+  let browserOptions = $derived.by(() => getBrowserOptions(customBrowsers.current));
 
   // filtered browser options based on input
   let filteredBrowsers = $derived.by(() => {

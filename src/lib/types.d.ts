@@ -258,6 +258,18 @@ export type Prompt = {
 } & ChatOptions;
 
 /**
+ * Custom browser.
+ */
+export type CustomBrowser = {
+  /** Browser ID. */
+  id: string;
+  /** Browser name. */
+  name: string;
+  /** Browser executable path or command. */
+  path: string;
+};
+
+/**
  * Web search action.
  */
 export type Searcher = {

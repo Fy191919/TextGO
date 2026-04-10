@@ -10,6 +10,8 @@ import { OllamaClient } from './ollama';
 import { OpenAIClient } from './openai';
 import { OpenRouterClient } from './openrouter';
 import { XAIClient } from './xai';
+import { ZhipuClient } from './zhipu';
+import { XunfeiClient } from './xunfei';
 
 /**
  * Custom LLM client for user-defined providers.
@@ -42,6 +44,10 @@ export function createLLMClient(provider: LLMProvider | string): LLMClient {
       return new GeminiClient();
     case 'xai':
       return new XAIClient();
+    case 'zhipu':
+      return new ZhipuClient();
+    case 'xunfei':
+      return new XunfeiClient();
     default: {
       // check if it's a custom provider
       const customProvider = providers.current.find((p) => p.name === provider);
